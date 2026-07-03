@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIPIA - Lembaga Ilmu Pengetahuan Islam dan Arab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5c3e;
+            --primary-dark: #0d3d28;
+            --primary-light: #2d8a5f;
+            --accent: #c9a84c;
+            --accent-dark: #a88a35;
+            --bg-light: #f5f7f5;
+            --bg-white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --text-light: #888;
+            --border: #e0e0e0;
+            --shadow: 0 2px 15px rgba(0,0,0,0.08);
+            --shadow-lg: 0 5px 30px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-light);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 6px 0;
+            font-size: 0.82rem;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-top a {
+            color: #cde9d8;
+            text-decoration: none;
+            margin-left: 18px;
+            transition: color 0.3s;
+        }
+
+        .header-top a:hover {
+            color: var(--accent);
+        }
+
+        .header-main {
+            padding: 14px 0;
+        }
+
+        .header-main .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: 3px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.78rem;
+            color: var(--text-gray);
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 5px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 10px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 70px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(201,168,76,0.08);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-size: 2.4rem;
+            margin-bottom: 18px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+            opacity: 0.92;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h3 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 12px auto;
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT ===== */
+        #sobre {
+            background: var(--bg-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-text h4 {
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 14px;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .about-features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .about-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* ===== PROGRAMS ===== */
+        #programas {
+            background: var(--bg-light);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .program-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .program-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .program-card h4 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .program-card p {
+            color: var(--text-gray);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+
+        .program-card .duration {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* ===== INFO / STATS ===== */
+        .stats {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 50px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: 5px;
+        }
+
+        /* ===== ADMISSIONS ===== */
+        #admissao {
+            background: var(--bg-white);
+        }
+
+        .admission-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .admission-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 28px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            font-size: 1.1rem;
+        }
+
+        .step-card h5 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .step-card p {
+            color: var(--text-gray);
+            font-size: 0.88rem;
+        }
+
+        /* ===== NEWS ===== */
+        #noticias {
+            background: var(--bg-light);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 2.5rem;
+        }
+
+        .news-body {
+            padding: 22px;
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            color: var(--accent-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .news-body h5 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .news-body p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .news-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .news-link:hover {
+            color: var(--accent-dark);
+        }
+
+        /* ===== CONTACT ===== */
+        #contato {
+            background: var(--bg-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+
+        .contact-info h4 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h6 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+        }
+
+        .contact-item p {
+            font-size: 0.88rem;
+            color: var(--text-gray);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-message {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: #cde9d8;
+            padding: 50px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 35px;
+            margin-bottom: 35px;
+        }
+
+        .footer-col h5 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+
+        .footer-col p {
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 9px;
+        }
+
+        .footer-col ul li a {
+            color: #cde9d8;
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: 70px 20px 20px;
+                box-shadow: -3px 0 20px rgba(0,0,0,0.15);
+                transition: right 0.3s ease;
+                gap: 0;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav ul li {
+                width: 100%;
+            }
+
+            nav ul li a {
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--border);
+                border-radius: 0;
+            }
+
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.4);
+                z-index: 999;
+            }
+
+            .menu-overlay.active {
+                display: block;
+            }
+
+            .header-top .container {
+                justify-content: center;
+            }
+
+            .header-top .top-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 50px 0;
+            }
+
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.05rem;
+            }
+
+            .logo-text p {
+                font-size: 0.7rem;
+            }
+
+            .logo-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 1.3rem;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            .section-title h3 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 46px;
+            height: 46px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 998;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <span>Portal Institucional LIPIA</span>
+                <div class="top-links">
+                    <a href="#contato">Fale Conosco</a>
+                    <a href="#admissao">Inscrições</a>
+                    <a href="#">Biblioteca</a>
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">L</div>
+                    <div class="logo-text">
+                        <h1>LIPIA</h1>
+                        <p>Lembaga Ilmu Pengetahuan Islam dan Arab</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#inicio" class="active">Início</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#programas">Programas</a></li>
+                        <li><a href="#admissao">Admissão</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </nav>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Centro de Excelência em Estudos Islâmicos e Língua Árabe</h2>
+                <p>O LIPIA é uma instituição dedicada ao ensino e à difusão do conhecimento islâmico e da língua árabe, formando acadêmicos e profissionais qualificados para servir a comunidade com base nos valores islâmicos autênticos.</p>
+                <div class="hero-buttons">
+                    <a href="#admissao" class="btn btn-primary">Inscreva-se Agora</a>
+                    <a href="#sobre" class="btn btn-outline">Saiba Mais</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="sobre">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h3>Sobre o LIPIA</h3>
+                <div class="divider"></div>
+                <p>Conheça a história, a missão e os valores que guiam a nossa instituição</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image fade-in">🕌</div>
+                <div class="about-text fade-in">
+                    <h4>Nossa Instituição</h4>
+                    <p>O Lembaga Ilmu Pengetahuan Islam dan Arab (LIPIA) é um centro de estudos islâmicos e de língua árabe que busca promover o conhecimento acadêmico fundamentado na tradição islâmica autêntica, atendendo às necessidades educacionais da comunidade.</p>
+                    <p>Com corpo docente qualificado e metodologia de ensino consolidada, o LIPIA oferece programas que combinam rigor acadêmico e formação espiritual, preparando estudantes para atuarem como referências em suas comunidades.</p>
+                    <ul class="about-features">
+                        <li>Corpo docente com formação acadêmica reconhecida</li>
+                        <li>Metodologia baseada em fontes islâmicas autênticas</li>
+                        <li>Currículo integrado entre ciências islâmicas e língua árabe</li>
+                        <li>Ambiente acadêmico que valoriza a ética e o caráter</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-target="40">0</span>
+                    <span class="stat-label">Anos de Atuação</span>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-target="5000">0</span>
+                    <span class="stat-label">Egressos Formados</span>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label">Docentes Qualificados</span>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">Programas Disponíveis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROGRAMS ===== -->
+    <section id="programas">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h3>Nossos Programas</h3>
+                <div class="divider"></div>
+                <p>Oferecemos programas acadêmicos que integram ciências islâmicas e língua árabe</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card fade-in">
+                    <div class="program-icon">📖</div>
+                    <h4>Língua Árabe</h4>
+                    <p>Programa completo de língua árabe, do nível básico ao avançado, com foco em leitura, escrita, conversação e compreensão.</p>
+                    <span class="duration">4 Semestres</span>
+                </div>
+                <div class="program-card fade-in">
+                    <div class="program-icon">🕌</div>
+                    <h4>Estudos Islâmicos</h4>
+                    <p>Formação em ciências islâmicas: Tafsir, Hadith, Fiqh, Aqidah e Akhlaq, com base nas fontes autênticas.</p>
+                    <span class="duration">8 Semestres</span>
+                </div>
+                <div class="program-card fade-in">
+                    <div class="program-icon">📜</div>
+                    <h4>Sharia Islâmica</h4>
+                    <p>Estudo aprofundado da jurisprudência islâmica (Fiqh) e dos princípios da Sharia, com análise de casos contemporâneos.</p>
+                    <span class="duration">6 Semestres</span>
+                </div>
+                <div class="program-card fade-in">
+                    <div class="program-icon">📚</div>
+                    <h4>Programa Intensivo</h4>
+                    <p>Curso intensivo de língua árabe e estudos islâmicos para estudantes que buscam acelerar sua formação.</p>
+                    <span class="duration">2 Semestres</span>
+                </div>
+                <div class="program-card fade-in">
+                    <div class="program-icon">✍️</div>
+                    <h4>Caligrafia Árabe</h4>
+                    <p>Curso de caligrafia árabe tradicional, abordando os principais estilos e técnicas da arte islâmica da escrita.</p>
+                    <span class="duration">2 Semestres</span>
+                </div>
+                <div class="program-card fade-in">
+                    <div class="program-icon">🌍</div>
+                    <h4>Programa Online</h4>
+                    <p>Modalidade a distância com aulas ao vivo e materiais digitais, permitindo estudo de qualquer lugar do mundo.</p>
+                    <span class="duration">Flexível</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADMISSIONS ===== -->
+    <section id="admissao">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h3>Processo de Admissão</h3>
+                <div class="divider"></div>
+                <p>Siga os passos abaixo para se inscrever em nossos programas acadêmicos</p>
+            </div>
+            <div class="admission-content">
+                <div class="admission-steps">
+                    <div class="step-card fade-in">
+                        <div class="step-number">1</div>
+                        <h5>Preencha o Formulário</h5>
+                        <p>Complete o formulário de inscrição online com seus dados pessoais e escolha o programa desejado.</p>
+                    </div>
+                    <div class="step-card fade-in">
+                        <div class="step-number">2</div>
+                        <h5>Envie Documentos</h5>
+                        <p>Anexe os documentos necessários: identidade, certificados de escolaridade e foto recente.</p>
+                    </div>
+                    <div class="step-card fade-in">
+                        <div class="step-number">3</div>
+                        <h5>Teste de Nivelamento</h5>
+                        <p>Realize o teste de nivelamento de língua árabe para identificação do nível adequado.</p>
+                    </div>
+                    <div class="step-card fade-in">
+                        <div class="step-number">4</div>
+                        <h5>Matrícula</h5>
+                        <p>Após aprovação, efetue a matrícula e receba as informações sobre o início das aulas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWS ===== -->
+    <section id="noticias">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h3>Notícias e Eventos</h3>
+                <div class="divider"></div>
+                <p>Fique por dentro das últimas atualizações e eventos do LIPIA</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card fade-in">
+                    <div class="news-image">📅</div>
+                    <div class="news-body">
+                        <div class="news-date">15 de Janeiro, 2025</div>
+                        <h5>Inscrições Abertas para 2025</h5>
+                        <p>Estão abertas as inscrições para todos os programas acadêmicos do ano letivo de 2025. Garanta sua vaga.</p>
+                        <a href="#" class="news-link">Leia mais →</a>
+                    </div>
+                </div>
+                <div class="news-card fade-in">
+                    <div class="news-image">🏆</div>
+                    <div class="news-body">
+                        <div class="news-date">08 de Janeiro, 2025</div>
+                        <h5>Seminário de Estudos Islâmicos</h5>
+                        <p>O LIPIA realizará um seminário sobre a contribuição dos estudiosos islâmicos para a ciência moderna.</p>
+                        <a href="#" class="news-link">Leia mais →</a>
+                    </div>
+                </div>
+                <div class="news-card fade-in">
+                    <div class="news-image">🎓</div>
+                    <div class="news-body">
+                        <div class="news-date">20 de Dezembro, 2024</div>
+                        <h5>Cerimônia de Formatura 2024</h5>
+                        <p>Celebramos a formatura de mais uma turma de estudantes que concluíram com êxito seus programas.</p>
+                        <a href="#" class="news-link">Leia mais →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contato">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h3>Entre em Contato</h3>
+                <div class="divider"></div>
+                <p>Estamos à disposição para responder suas dúvidas e fornecer mais informações</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h4>Informações de Contato</h4>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>
+                            <h6>Endereço</h6>
+                            <p>Jl. H. R. Rasuna Said, Karet Kuningan, Jakarta Selatan, Indonésia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div>
+                            <h6>Telefone</h6>
+                            <p>+62 21 5201 234</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉️</div>
+                        <div>
+                            <h6>E-mail</h6>
+                            <p>info@lipia.ac.id</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🕐</div>
+                        <div>
+                            <h6>Horário de Atendimento</h6>
+                            <p>Segunda a Sexta: 08h00 - 16h00<br>Sábado: 08h00 - 12h00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" name="name" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(00) 0000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="program">Programa de Interesse</label>
+                            <select id="program" name="program">
+                                <option value="">Selecione um programa</option>
+                                <option value="arabe">Língua Árabe</option>
+                                <option value="islamico">Estudos Islâmicos</option>
+                                <option value="sharia">Sharia Islâmica</option>
+                                <option value="intensivo">Programa Intensivo</option>
+                                <option value="caligrafia">Caligrafia Árabe</option>
+                                <option value="online">Programa Online</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Mensagem</button>
+                        <div class="form-message" id="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>LIPIA</h5>
+                    <p>Lembaga Ilmu Pengetahuan Islam dan Arab — Centro de excelência em estudos islâmicos e língua árabe, comprometido com a formação acadêmica e espiritual.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶</a>
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Navegação</h5>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#programas">Programas</a></li>
+                        <li><a href="#admissao">Admissão</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Programas</h5>
+                    <ul>
+                        <li><a href="#programas">Língua Árabe</a></li>
+                        <li><a href="#programas">Estudos Islâmicos</a></li>
+                        <li><a href="#programas">Sharia Islâmica</a></li>
+                        <li><a href="#programas">Programa Intensivo</a></li>
+                        <li><a href="#programas">Programa Online</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contato Rápido</h5>
+                    <p>📍 Jl. H. R. Rasuna Said<br>Karet Kuningan, Jakarta Selatan</p>
+                    <p>📞 +62 21 5201 234</p>
+                    <p>✉️ info@lipia.ac.id</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LIPIA — Lembaga Ilmu Pengetahuan Islam dan Arab. Todos os direitos reservados. | <a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">↑</button>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== Mobile Menu Toggle =====
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            menuToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        // Close menu when a nav link is clicked
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (navMenu.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // ===== Smooth Scroll & Active Nav =====
+        const navLinks = document.querySelectorAll('#nav-menu a');
+        const sections = document.querySelectorAll('section[id]');
+
+        function setActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', setActiveLink);
+
+        // ===== Scroll Animations (Intersection Observer) =====
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Trigger counter animation if stat item
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.dataset.counted) {
+                        animateCounter(statNumber);
+                        statNumber.dataset.counted = 'true';
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ===== Counter Animation =====
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const stepTime = 30;
+            const steps = duration / stepTime;
+            const increment = target / steps;
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString('pt-BR') + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString('pt-BR');
+                }
+            }, stepTime);
+        }
+
+        // ===== Back to Top Button =====
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== Contact Form Submission =====
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (name === '' || email === '' || message === '') {
+                formMessage.className = 'form-message';
+                formMessage.style.background = '#f8d7da';
+                formMessage.style.color = '#721c24';
+                formMessage.style.border = '1px solid #f5c6cb';
+                formMessage.style.display = 'block';
+                formMessage.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+                return;
+            }
+
+            // Simulate successful submission
+            formMessage.className = 'form-message success';
+            formMessage.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
+            contactForm.reset();
+
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // ===== Initialize =====
+        setActiveLink();
+    </script>
+</body>
+</html>
